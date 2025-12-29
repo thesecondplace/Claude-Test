@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Your Workout Companion</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💪 FitTrack</h1>
+            <p class="tagline">Crush your 2025 fitness goals!</p>
+        </header>
+
+        <!-- Stats Dashboard -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <h3>Total Workouts</h3>
+                <p class="stat-value" id="totalWorkouts">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>This Week</h3>
+                <p class="stat-value" id="weekWorkouts">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Time</h3>
+                <p class="stat-value" id="totalTime">0 min</p>
+            </div>
+            <div class="stat-card">
+                <h3>Calories Burned</h3>
+                <p class="stat-value" id="totalCalories">0</p>
+            </div>
+        </section>
+
+        <!-- Goal Section -->
+        <section class="goal-section">
+            <h2>Weekly Goal</h2>
+            <div class="goal-container">
+                <div class="goal-input-group">
+                    <input type="number" id="goalInput" min="1" max="30" placeholder="Set weekly workout goal">
+                    <button onclick="setGoal()" class="btn-primary">Set Goal</button>
+                </div>
+                <div class="goal-progress" id="goalProgress">
+                    <p>No goal set yet. Start crushing it!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Workout Form -->
+        <section class="add-workout-section">
+            <h2>Log a Workout</h2>
+            <form id="workoutForm">
+                <div class="form-group">
+                    <label for="exerciseName">Exercise Name</label>
+                    <input type="text" id="exerciseName" required placeholder="e.g., Morning Run">
+                </div>
+
+                <div class="form-group">
+                    <label for="workoutType">Workout Type</label>
+                    <select id="workoutType" required>
+                        <option value="">Select type...</option>
+                        <option value="cardio">🏃 Cardio</option>
+                        <option value="strength">🏋️ Strength Training</option>
+                        <option value="yoga">🧘 Yoga</option>
+                        <option value="sports">⚽ Sports</option>
+                        <option value="hiit">🔥 HIIT</option>
+                        <option value="other">🎯 Other</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="duration">Duration (minutes)</label>
+                        <input type="number" id="duration" required min="1" placeholder="30">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="calories">Calories Burned</label>
+                        <input type="number" id="calories" min="0" placeholder="250">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes (optional)</label>
+                    <textarea id="notes" rows="3" placeholder="How did it go?"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary btn-large">Add Workout</button>
+            </form>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <h2>Workout History</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterWorkouts('all')">All</button>
+                <button class="filter-btn" onclick="filterWorkouts('cardio')">Cardio</button>
+                <button class="filter-btn" onclick="filterWorkouts('strength')">Strength</button>
+                <button class="filter-btn" onclick="filterWorkouts('yoga')">Yoga</button>
+                <button class="filter-btn" onclick="filterWorkouts('sports')">Sports</button>
+                <button class="filter-btn" onclick="filterWorkouts('hiit')">HIIT</button>
+            </div>
+        </section>
+
+        <!-- Workout List -->
+        <section class="workout-list" id="workoutList">
+            <div class="empty-state">
+                <p>No workouts logged yet. Start your fitness journey today!</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
